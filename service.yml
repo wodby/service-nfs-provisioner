@@ -92,6 +92,12 @@ helm:
   source: oci://registry-1.docker.io/wodby/nfs-provisioner
   chart: oci://registry-1.docker.io/wodby/nfs-provisioner
   version: 0.4.1
+  values:
+  # Base file handles on the file system's UUID instead of the volume's device number. The device number can change
+  # when the volume attaches to another node, and every client that had the share mounted would then get
+  # "stale file handle" until its pod restarts.
+  - name: extraArgs.device-based-fsids
+    value: false
 backups:
 - name: files
   title: Files backup
